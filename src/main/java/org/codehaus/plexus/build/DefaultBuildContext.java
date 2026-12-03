@@ -27,7 +27,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.maven.plugin.LegacySupport;
 import org.codehaus.plexus.build.connect.BuildConnection;
 import org.codehaus.plexus.build.connect.messages.RefreshMessage;
-import org.codehaus.plexus.logging.AbstractLogEnabled;
 import org.codehaus.plexus.util.Scanner;
 import org.codehaus.plexus.util.io.CachingOutputStream;
 import org.slf4j.Logger;
@@ -52,10 +51,6 @@ import org.slf4j.LoggerFactory;
 public class DefaultBuildContext implements BuildContext {
 
     private final Logger logger = LoggerFactory.getLogger(DefaultBuildContext.class);
-    // the legacy API requires the AbstractLogEnabled we just have it here to get
-    // compile errors in case it is missing from the classpath!
-    @SuppressWarnings("unused")
-    private static final AbstractLogEnabled DUMMY = null;
 
     private final Map<String, Object> contextMap = new ConcurrentHashMap<>();
     private org.sonatype.plexus.build.incremental.BuildContext legacy;

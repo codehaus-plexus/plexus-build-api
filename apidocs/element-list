@@ -3,3 +3,4 @@ org.codehaus.plexus.build.connect
 org.codehaus.plexus.build.connect.messages
 org.codehaus.plexus.build.messages
 org.codehaus.plexus.build.progress
+org.codehaus.plexus.build.resources

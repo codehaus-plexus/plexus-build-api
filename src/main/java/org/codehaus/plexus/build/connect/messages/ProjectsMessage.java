@@ -12,10 +12,10 @@ See the Apache License Version 2.0 for the specific language governing permissio
 */
 package org.codehaus.plexus.build.connect.messages;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -76,7 +76,7 @@ public class ProjectsMessage extends Message {
 
                             @Override
                             public Path getBaseDir() {
-                                return new File(gav[4]).toPath();
+                                return Paths.get(gav[4]);
                             }
                         };
                         return pi;

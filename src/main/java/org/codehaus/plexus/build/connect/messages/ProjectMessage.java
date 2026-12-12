@@ -12,8 +12,8 @@ See the Apache License Version 2.0 for the specific language governing permissio
 */
 package org.codehaus.plexus.build.connect.messages;
 
-import java.io.File;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -70,7 +70,7 @@ public class ProjectMessage extends Message {
      * @return the basedir of the project
      */
     public Path getBaseDir() {
-        return new File(getProperty(BASE_DIR)).toPath();
+        return Paths.get(getProperty(BASE_DIR));
     }
 
     /**

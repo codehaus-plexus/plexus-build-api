@@ -9,6 +9,8 @@ import java.nio.file.attribute.FileTime;
 import java.util.Arrays;
 import java.util.Collections;
 
+import org.apache.maven.execution.DefaultMavenExecutionRequest;
+import org.apache.maven.execution.DefaultMavenExecutionResult;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugin.LegacySupport;
 import org.codehaus.plexus.build.connect.BuildConnection;
@@ -141,9 +143,6 @@ class DefaultBuildContextTest {
     private static final class RecordingProxySession {
         @SuppressWarnings("deprecation")
         static final MavenSession SESSION = new MavenSession(
-                null,
-                new org.apache.maven.execution.DefaultMavenExecutionRequest(),
-                new org.apache.maven.execution.DefaultMavenExecutionResult(),
-                Collections.emptyList());
+                null, new DefaultMavenExecutionRequest(), new DefaultMavenExecutionResult(), Collections.emptyList());
     }
 }

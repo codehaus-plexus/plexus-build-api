@@ -12,8 +12,8 @@ See the Apache License Version 2.0 for the specific language governing permissio
 */
 package org.codehaus.plexus.build.connect.messages;
 
-import java.io.File;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.Map;
 
@@ -38,7 +38,7 @@ public class RefreshMessage extends Message {
      * @return the path to refresh
      */
     public Path getPath() {
-        return new File(getProperty(PATH_KEY)).toPath();
+        return Paths.get(getProperty(PATH_KEY));
     }
 
     RefreshMessage(String sessionId, long threadId, Map<String, String> payload) {

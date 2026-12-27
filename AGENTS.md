@@ -8,6 +8,9 @@ guide.
 
 ## Build and test
 
+For incremental build changes, test the file delta for a changed input and an unchanged one. For
+marker changes, check the reported file and line.
+
 - CI calls the shared `codehaus-plexus/.github` `maven.yml@master` workflow, which runs
   `mvn verify javadoc:javadoc` on JDK 8, 21 and 25 and on Linux, Windows and macOS. A push to
   master also deploys a snapshot.
@@ -19,11 +22,10 @@ guide.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - Public API added or changed in `BuildContext`, `Messages` or `Progress`: its Javadoc, and the
   matching section of `README.md`, including the example code.
 - The Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Record new conventions, gates and fixtures here.
 

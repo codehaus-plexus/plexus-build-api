@@ -14,6 +14,7 @@ package org.codehaus.plexus.build.connect.messages;
 
 import java.io.IOException;
 import java.io.StringWriter;
+import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collection;
@@ -106,6 +107,7 @@ public class ProjectsMessage extends Message {
         try {
             MODEL_WRITER.write(writer, null, model);
         } catch (IOException e) {
+            throw new UncheckedIOException("Could not write the effective model for " + project.getId(), e);
         }
         return writer.toString();
     }
